@@ -48,3 +48,4 @@ jobs:
         with:
           name: Screenshots
           path: target/screenshots/
+		  if-no-files-found: ignore
