@@ -57,8 +57,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ExtentReport
-          path: target/ExtentReports/
+		  name: ExtentReport
+		  path: test-output/
 
       - name: Upload Screenshots
         if: always()
