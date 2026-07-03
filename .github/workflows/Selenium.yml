@@ -34,7 +34,25 @@ jobs:
             ${{ runner.os }}-m2
 
       - name: Run Tests
-        run: mvn clean test -DsuiteXmlFile=testng.xml
+        run: mvn clean test
+		
+		- name: Debug Generated Files
+		  if: always()
+		  run: |
+		    echo "Current directory:"
+		    pwd
+
+		    echo "Project structure:"
+		    ls -R
+
+		    echo "Searching for ExtentReport.html..."
+		    find . -name "ExtentReport.html"
+
+		    echo "Searching for cucumber.json..."
+		    find . -name "cucumber.json"
+
+		    echo "Searching for target directory..."
+		    find . -name "target"
 
       - name: Upload Extent Report
         if: always()
