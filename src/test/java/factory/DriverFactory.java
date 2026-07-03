@@ -4,6 +4,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
@@ -21,7 +22,14 @@ public class DriverFactory {
 
 		case "chrome":
 			logger.info("Launching chrome browser");
-			driver.set(new ChromeDriver());
+			ChromeOptions options = new ChromeOptions();
+
+			options.addArguments("--headless=new");
+			options.addArguments("--no-sandbox");
+			options.addArguments("--disable-dev-shm-usage");
+			options.addArguments("--window-size=1920,1080");
+
+			driver.set(new ChromeDriver(options));
 		    break;
 
 		case "edge":
