@@ -15,7 +15,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout Repository
         uses: actions/checkout@v4
 
@@ -35,24 +34,24 @@ jobs:
 
       - name: Run Tests
         run: mvn clean test
-		
-		- name: Debug Generated Files
-		  if: always()
-		  run: |
-		    echo "Current directory:"
-		    pwd
 
-		    echo "Project structure:"
-		    ls -R
+      - name: Debug Generated Files
+        if: always()
+        run: |
+          echo "Current directory:"
+          pwd
 
-		    echo "Searching for ExtentReport.html..."
-		    find . -name "ExtentReport.html"
+          echo "Project structure:"
+          ls -R
 
-		    echo "Searching for cucumber.json..."
-		    find . -name "cucumber.json"
+          echo "Searching for ExtentReport.html..."
+          find . -name "ExtentReport.html"
 
-		    echo "Searching for target directory..."
-		    find . -name "target"
+          echo "Searching for cucumber.json..."
+          find . -name "cucumber.json"
+
+          echo "Searching for target directory..."
+          find . -name "target"
 
       - name: Upload Extent Report
         if: always()
