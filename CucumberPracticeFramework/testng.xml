@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Regression Suite" parallel="methods" thread-count="2" data-provider-thread-count="2">
+
+    <test name="Regression Tests">
+
+        <classes>
+            <class name="TestRunners.TestNgTestRunner"/>
+        </classes>
+
+    </test>
+
+</suite>
