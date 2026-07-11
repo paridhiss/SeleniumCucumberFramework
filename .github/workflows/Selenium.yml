@@ -41,6 +41,24 @@ jobs:
           name: ExtentReport
           path: test-output/
 
+      - name: Install Allure CLI
+        if: always()
+        run: |
+          wget https://github.com/allure-framework/allure2/releases/download/2.34.1/allure-2.34.1.tgz
+          tar -xzf allure-2.34.1.tgz
+
+      - name: Generate Allure Report
+        if: always()
+        run: |
+          ./allure-2.34.1/bin/allure generate allure-results --clean -o allure-report
+
+      - name: Upload Allure Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AllureReport
+          path: allure-report/
+
       - name: Upload Screenshots
         if: always()
         uses: actions/upload-artifact@v4
